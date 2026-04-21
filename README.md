@@ -1,59 +1,55 @@
-# CuponAngular
+# Cupon Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Interface Angular simples para consumir a API de cupons (`POST /coupon` e `DELETE /coupon/{id}`), com uma página de links úteis (Swagger, OpenAPI e H2 Console).
 
-## Development server
+Este front-end integra com o backend Java que segue conceitos de **DDD (Domain-Driven Design)** e uso de **Value Objects** no domínio de cupom.
 
-To start a local development server, run:
+## Requisitos
 
-```bash
-ng serve
-```
+- Node.js 20+ (recomendado)
+- npm
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Rodando o projeto
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Na pasta `cupon-angular`:
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+App local: `http://localhost:4200`
+
+## Integração com backend
+
+Durante o desenvolvimento, o Angular usa proxy (`proxy.conf.json`) para encaminhar rotas para a API em `http://localhost:8080`, evitando problemas de CORS.
+
+Suba o backend antes de usar os formulários de criação/exclusão.
+
+## Funcionalidades
+
+- Criar cupom com validações básicas de formulário
+- Excluir cupom por UUID (soft delete no backend)
+- Página de links do projeto:
+  - `/swagger-ui.html`
+  - `/v3/api-docs`
+  - `/h2-console`
+
+## Imagens da interface
+
+Adicione aqui suas capturas de tela:
+
+```md
+![Tela inicial](docs/images/home.png)
+![Tela de cupons](docs/images/cupons.png)
+![Tela de links](docs/images/links.png)
+```
+
+> Dica: crie a pasta `docs/images` neste projeto e coloque os arquivos lá.
+
+## Build e testes
 
 ```bash
-ng generate --help
+npm run build
+npm test
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
